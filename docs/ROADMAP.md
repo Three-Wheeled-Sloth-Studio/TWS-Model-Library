@@ -57,3 +57,9 @@ No destructive silent action. Source-specific license, hash, and revision inform
 - [ ] Native ComfyUI Desktop/portable and SwarmUI adapter audit and Windows verification.
 
 See [consumer audit](INITIAL-CONSUMER-AUDIT.md) and [AG-UI evaluation](AG-UI-EVALUATION.md).
+
+## Slice 1 implementation checkpoint (2026-11-28)
+- [x] Initial SQLite root/file inventory, bounded non-executing scan, conservative safetensors/GGUF headers.
+- [x] On-demand SHA-256, exact duplicate reporting with physical-identity guard, and eight unit tests (Linux).
+- [ ] Persistent progress jobs, full metadata/model-set identification, local REST/MCP server, Windows junction tests and integration adapters.
+See [foundation QA](SLICE1-FOUNDATION.md). Asset Forge is a future LLM inference-weight consumer distinct from its current 3D asset manifests.
