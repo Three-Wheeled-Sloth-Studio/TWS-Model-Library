@@ -51,3 +51,9 @@ Song Harbor: ACE-Step/YuE/separation; Asset Forge: 3D models; TWS-Video/Maestro:
 - Whether a Windows junction/hardlink fallback is required for particular consumers.
 - Definition of semantic compatibility beyond exact artifact identity.
 - Ownership and migration rules for application-managed stores.
+
+## Agent-user interaction and eventing
+The canonical service interface remains REST, with read-only MCP for agent tools. Internal typed job events expose status and truthful progress to embedded UIs; future optional AG-UI translation can expose agent-run events and user approvals. AG-UI is not a required dependency of discovery, installs, or updates, and never grants mutation permission. The backend validates approved immutable plans, scoped roots and transaction state regardless of client. See [AG-UI evaluation](AG-UI-EVALUATION.md).
+
+## AI weights versus 3D assets
+Initial inventory covers inference model weights and their component sets. Asset Forge and TWS-Video currently have 3D mesh/LOD manifests and folder preferences. Those remain independently owned and are not treated as AI checkpoint families. A future generalized artifact layer may support 3D assets with separate rules. See [initial consumer audit](INITIAL-CONSUMER-AUDIT.md).
