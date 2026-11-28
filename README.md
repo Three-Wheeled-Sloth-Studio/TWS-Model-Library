@@ -29,3 +29,7 @@ Develop on `dev`; keep `main` stable. No feature branches. Promotion requires ex
 ## License
 
 The repository currently contains an AGPL-3.0 license. License choice is under review before implementation; do not assume MIT until explicitly changed.
+
+## Research notes
+- [Initial consumer code audit](docs/INITIAL-CONSUMER-AUDIT.md)
+- [AG-UI evaluation and decision](docs/AG-UI-EVALUATION.md)
