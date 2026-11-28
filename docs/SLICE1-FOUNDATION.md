@@ -27,3 +27,16 @@ Status: first read-only core committed on dev. Not an end-user application or co
 
 ## Asset Forge clarification
 Asset Forge is a target consumer of future LLM-powered segmentation, articulation and other AI tools. The shared library service will manage those inference weights when they exist. That is separate from Asset Forge's existing 3D GLB/mesh asset handling, which remains under its own pipeline and manifests.
+
+## Second implementation checkpoint (2026-11-28)
+- Added `jobs.py`: one active scan/hash job per manager, SQLite-persisted state, cancellation, completed/total hash progress, partial failures, and explicit interrupted state after restart. Scans are indeterminate while traversing, then record discovered totals; per-directory progress remains future work.
+- Added `server.py`: loopback-only HTTP GET endpoints `/api/v1/health`, `/api/v1/roots`, `/api/v1/artifacts`, `/api/v1/duplicates`, `/api/v1/jobs/{id}`. POST responds 405; no CORS or remote binding.
+- Added developer CLI (`python -m tws_model_library`) and Windows `scripts/launch-model-library-dev.bat`. This is a development entry point, not a guided installer/UI.
+- Tests: 15 passing with unittest and compileall under Linux; no Windows launch or model load verification.
+
+### Known limitations
+- HTTP reads include local paths and are intended for the local user's process. Do not expose loopback service through a proxy or LAN; authorization is needed before remote features.
+- JobManager currently assumes a single active service instance. Creating a second manager in the same process while a job is running is unsupported; service startup marks prior in-flight jobs interrupted.
+- The HTTP service reads existing jobs but deliberately offers no job-start or mutation endpoints. The developer CLI starts scan/hash operations.
+- Scan cancellation is checked between directory entries. Hash cancellation is checked between 1 MiB chunks; there is no bandwidth throttle or persistent queue resume yet.
+- No official MCP protocol server has been implemented. Do not advertise the HTTP endpoints as MCP.
