@@ -93,6 +93,7 @@ class Inventory:
             return ScanResult(root_id, 0, 0, False, ("Root unavailable; existing inventory preserved",))
         pending = [(root, 0)]
         visited = found = 0
+        overflow = False
         errors: list[str] = []
         # A bounded scan marks only visited files as seen; if truncated, retain old rows.
         records = []
@@ -112,7 +113,10 @@ class Inventory:
                 try:
                     if item.is_dir():
                         if depth < max_depth:
-                            pending.append((item, depth + 1))
+                            if len(pending) < max_dirs:
+                                pending.append((item, depth + 1))
+                            else:
+                                overflow = True
                     elif item.is_file() and item.suffix.lower() in EXTENSIONS:
                         stat = item.stat()
                         records.append((root_id, str(item.relative_to(root)), stat.st_size,
@@ -120,7 +124,7 @@ class Inventory:
                         found += 1
                 except OSError as exc:
                     errors.append(f"Cannot inspect {item}: {exc.__class__.__name__}")
-        truncated = bool(pending) or cancelled()
+        truncated = bool(pending) or overflow or cancelled()
         complete = not truncated and not errors
         with self.db:
             if complete:
