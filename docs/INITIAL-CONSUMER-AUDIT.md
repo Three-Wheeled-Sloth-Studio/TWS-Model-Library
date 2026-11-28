@@ -54,3 +54,24 @@ Implications:
 - Trace Song Harbor model UI/API callers and ACE/MOSS installer tests.
 - Inspect Asset Forge planned AI segmentation/articulation pipelines to identify actual ML weights.
 - Evaluate ComfyUI Desktop vs portable and SwarmUI path configuration, then validate on the user's Windows machine.
+
+## SwarmUI path audit (upstream documentation and code)
+Sources:
+- https://github.com/mcmonkeyprojects/SwarmUI/blob/master/docs/Advanced%20Usage.md
+- https://github.com/mcmonkeyprojects/SwarmUI/blob/master/src/BuiltinExtensions/ComfyUIBackend/ComfyUISelfStartBackend.cs
+- https://github.com/mcmonkeyprojects/SwarmUI/blob/master/src/BuiltinExtensions/ComfyUIBackend/README.md
+
+Findings:
+1. SwarmUI already supports multiple model roots through semicolon-delimited `Server Configuration -> Paths -> ModelRoot`. Subdirectory settings such as `SDModelFolder` can also contain semicolon-delimited values. Ordering controls preference, and `DownloadToRootID` chooses a download destination.
+2. A self-starting ComfyUI backend generates an extra model paths YAML file from SwarmUI settings. This means a TWS adapter should generally change Swarm's native path settings and let Swarm generate its own config, rather than editing generated YAML.
+3. API-By-URL ComfyUI integration requires the same relative model paths on both sides, and is documented as more complex than self-start. Validate with actual installed instances.
+4. SwarmUI has a model-path-changed event that reloads relevant self-start backends. Treat restart/reload as a potentially disruptive operation requiring explicit approval and in-use checks.
+
+Implications: SwarmUI native multi-root support makes it a promising early read-only adapter. It may not require symlinks at all. Test case: a ComfyUI-held model becomes visible to SwarmUI, with the same relative path, without physical copying. Do not write to SwarmUI's generated files.
+
+## ComfyUI Desktop versus portable research status
+Official ComfyUI docs describe Desktop as tracking stable releases with its own auto-update cadence; newer/nightly core nodes can appear in portable/Git installations earlier. Desktop's initial usability and managed update behavior must be weighed against flexibility and extension compatibility, not treated as defects by default.
+
+Hypothesis: keep Desktop as primary until a reproducible Windows comparison demonstrates a specific workflow that works materially better in portable/Git, or SwarmUI self-start integration requires an independent backend. A secondary portable test install is safer than migrating a working primary blindly.
+
+Validation matrix: exact version and Python runtime; custom node imports; model path resolution; restart behavior; five representative workflows (image, video, audio, model loader, custom node); SwarmUI self-start and API-by-URL; unattended startup and update recovery. No migration performed.
