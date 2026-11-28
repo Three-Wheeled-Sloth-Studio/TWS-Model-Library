@@ -79,7 +79,8 @@ class Inventory:
             self.db.execute("UPDATE roots SET available=1 WHERE path=?", (str(candidate),))
         return int(self.db.execute("SELECT id FROM roots WHERE path=?", (str(candidate),)).fetchone()[0])
 
-    def scan(self, root_id: int, *, max_dirs: int = 4000, max_depth: int = 8) -> ScanResult:
+    def scan(self, root_id: int, *, max_dirs: int = 4000, max_depth: int = 8,
+             cancelled=lambda: False) -> ScanResult:
         if max_dirs < 1 or max_depth < 0:
             raise ValueError("Invalid scan bounds")
         root_row = self.db.execute("SELECT path FROM roots WHERE id=?", (root_id,)).fetchone()
@@ -95,7 +96,7 @@ class Inventory:
         errors: list[str] = []
         # A bounded scan marks only visited files as seen; if truncated, retain old rows.
         records = []
-        while pending and visited < max_dirs:
+        while pending and visited < max_dirs and not cancelled():
             folder, depth = pending.pop(0)
             visited += 1
             try:
@@ -104,6 +105,8 @@ class Inventory:
                 errors.append(f"Cannot list {folder}: {exc.__class__.__name__}")
                 continue
             for item in entries:
+                if cancelled():
+                    break
                 if item.is_symlink():
                     continue
                 try:
@@ -117,7 +120,7 @@ class Inventory:
                         found += 1
                 except OSError as exc:
                     errors.append(f"Cannot inspect {item}: {exc.__class__.__name__}")
-        truncated = bool(pending)
+        truncated = bool(pending) or cancelled()
         complete = not truncated and not errors
         with self.db:
             if complete:
