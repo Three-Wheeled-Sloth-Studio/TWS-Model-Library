@@ -16,3 +16,5 @@ This is independent implementation, not a fork.
 - Optional ComfyUI and SwarmUI integration.
 - Native use by AI assistants as tools/skill; minimize dangerous autonomous operations.
 - Independently evaluate staying with ComfyUI Desktop versus moving primary install to portable/Git.
+
+- [AG-UI protocol](https://github.com/ag-ui-protocol/ag-ui), [1.0 specification](https://docs.ag-ui.com/spec/1.0): optional standardized agent-user event streaming, state, interrupts and tool rendering. MIT upstream; adoption deferred pending UI integration. See [evaluation](AG-UI-EVALUATION.md).
