@@ -48,3 +48,12 @@ Evaluate installation and update reliability, custom-node support, external mode
 
 ## Working principles
 No destructive silent action. Source-specific license, hash, and revision information must be preserved. False-positive duplicate cleanup is a critical defect. Batch operations expose truthful progress and per-item errors. Only explicitly approved and QA-ready changes move dev to main.
+
+## Audit progress (2026-11-28)
+- [x] Initial Song Harbor checkpoint discovery/storage/installer code inspection; follow-up caller and test audit remains.
+- [x] Initial Asset Forge 3D model folder and manifest inspection; inference-model requirements remain unknown.
+- [x] Initial TWS-Video asset-manifest inspection; preserve its main-only branch policy.
+- [x] AG-UI evaluation: optional agent-to-UI adapter deferred until Slice 4; neutral job events in Slice 1.
+- [ ] Native ComfyUI Desktop/portable and SwarmUI adapter audit and Windows verification.
+
+See [consumer audit](INITIAL-CONSUMER-AUDIT.md) and [AG-UI evaluation](AG-UI-EVALUATION.md).
