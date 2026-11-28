@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 from .inventory import Inventory
 from .jobs import JobManager
+from .model_sets import discover_model_sets
 
 
 def handler_for(database: Path | str):
@@ -43,6 +44,8 @@ def handler_for(database: Path | str):
                         return self._json(200, inventory.files())
                     if path == "/api/v1/duplicates":
                         return self._json(200, inventory.duplicates())
+                    if path == "/api/v1/model-sets":
+                        return self._json(200, discover_model_sets(inventory))
                 match = re.fullmatch(r"/api/v1/jobs/([a-f0-9]{32})", path)
                 if match:
                     with sqlite3.connect(database) as db:
