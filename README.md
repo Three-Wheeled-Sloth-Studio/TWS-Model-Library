@@ -33,3 +33,6 @@ The repository currently contains an AGPL-3.0 license. License choice is under r
 ## Research notes
 - [Initial consumer code audit](docs/INITIAL-CONSUMER-AUDIT.md)
 - [AG-UI evaluation and decision](docs/AG-UI-EVALUATION.md)
+
+## Current implementation status
+A Python read-only inventory foundation with SQLite and eight passing unit tests is on `dev`. It is not yet a server, installer or complete product. See [Slice 1 foundation and QA](docs/SLICE1-FOUNDATION.md).
