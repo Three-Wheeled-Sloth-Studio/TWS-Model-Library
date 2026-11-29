@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .inventory import Inventory
 from .model_sets import discover_model_sets
+from .provenance import Provenance
 
 
 def database_path() -> Path:
@@ -40,6 +41,14 @@ class ReadOnlyTools:
         with closing(Inventory(self.database)) as inv:
             return discover_model_sets(inv)
 
+    def source_claims(self) -> list[dict]:
+        with closing(Provenance(self.database)) as ledger:
+            return ledger.claims()
+
+    def revision_observations(self) -> list[dict]:
+        with closing(Provenance(self.database)) as ledger:
+            return ledger.observations()
+
 
 def create_server(database: Path | str):
     from mcp.server.fastmcp import FastMCP  # Optional SDK dependency.
@@ -51,6 +60,8 @@ def create_server(database: Path | str):
     server.tool()(backend.artifacts)
     server.tool()(backend.duplicate_files)
     server.tool()(backend.model_sets)
+    server.tool()(backend.source_claims)
+    server.tool()(backend.revision_observations)
     return server
 
 
