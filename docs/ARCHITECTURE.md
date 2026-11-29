@@ -1,9 +1,12 @@
 # Architecture v0.1
 
-Status: initial design, not implemented.
+Status: target architecture with partially implemented read-only foundation (2026-11-29). See SLICE1-FOUNDATION.md and HANDOFF-2026-11-29.md for actual coverage.
 
 ## Mission
 A local-first shared model inventory and lifecycle service for TWS applications. It can expose models already in ComfyUI or other directories without duplicating weights. ComfyUI and SwarmUI are optional consumers. No ComfyUI custom-node plugin is required.
+
+## Current versus target
+The SQLite inventory, scan/hash jobs, loopback HTTP GET interface, optional stdio MCP reader, indexed model-set discovery, and source/revision evidence ledger exist. The items below describe the broader target, not shipped features. There are no network update checks or write-capable service endpoints.
 
 ## Deployment
 - One local daemon/service, SQLite database, HTTP API bound to 127.0.0.1, optional MCP endpoint, compact desktop/web UI.
