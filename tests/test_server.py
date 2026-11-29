@@ -41,6 +41,8 @@ class ReadOnlyServerTests(unittest.TestCase):
         self.assertEqual(self.request("/api/v1/artifacts")[1], [])
         self.assertEqual(self.request("/api/v1/duplicates")[1], [])
         self.assertEqual(self.request("/api/v1/model-sets")[1], [])
+        self.assertEqual(self.request("/api/v1/source-claims")[1], [])
+        self.assertEqual(self.request("/api/v1/revision-observations")[1], [])
 
     def test_post_refused(self):
         self.assertEqual(self.request("/api/v1/roots", method="POST")[0], 405)
