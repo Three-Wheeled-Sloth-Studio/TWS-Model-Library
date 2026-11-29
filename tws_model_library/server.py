@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 from .inventory import Inventory
 from .jobs import JobManager
 from .model_sets import discover_model_sets
+from .provenance import Provenance
 
 
 def handler_for(database: Path | str):
@@ -46,6 +47,12 @@ def handler_for(database: Path | str):
                         return self._json(200, inventory.duplicates())
                     if path == "/api/v1/model-sets":
                         return self._json(200, discover_model_sets(inventory))
+                if path == "/api/v1/source-claims":
+                    with closing(Provenance(database)) as provenance:
+                        return self._json(200, provenance.claims())
+                if path == "/api/v1/revision-observations":
+                    with closing(Provenance(database)) as provenance:
+                        return self._json(200, provenance.observations())
                 match = re.fullmatch(r"/api/v1/jobs/([a-f0-9]{32})", path)
                 if match:
                     with sqlite3.connect(database) as db:
