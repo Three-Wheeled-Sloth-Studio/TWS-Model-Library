@@ -1,11 +1,17 @@
 # Service and adapter contract v0.1
 
-Status: proposed contracts; not implemented.
+Status: broader proposed contract; a smaller read-only subset exists on dev as of 2026-11-29. Routes under Proposed below are not necessarily implemented.
+
+## Implemented developer interfaces
+- HTTP GET: `/api/v1/health`, `/api/v1/roots`, `/api/v1/artifacts`, `/api/v1/duplicates`, `/api/v1/model-sets`, `/api/v1/source-claims`, `/api/v1/revision-observations`, `/api/v1/jobs/{32-character lowercase hex ID}`.
+- HTTP POST returns 405. Root registration and scan/hash initiation currently require developer CLI; neither is an HTTP endpoint.
+- Optional stdio MCP read tools: `status`, `roots`, `artifacts`, `duplicate_files`, `model_sets`, `source_claims`, `revision_observations`.
+- The API is loopback-only and unauthenticated. Do not proxy or expose it to other users.
 
 ## API conventions
 Local REST `/api/v1`, JSON, stable opaque IDs, request/transaction IDs, explicit status and errors. Read-only by default. No raw arbitrary destination paths in write requests. Root registration occurs through an authenticated local settings workflow.
 
-### Read
+### Proposed read and planning operations
 - `GET /health`
 - `GET /roots`: status, capabilities, free space, manager, last scan
 - `POST /inventory/scans`: approved scan roots, resumable job
