@@ -1,6 +1,6 @@
 # TWS Model Library
 
-Federated, local-first AI model inventory and lifecycle management for Three-Wheeled Sloth Studio applications. **Planning phase; no runnable service yet.**
+Federated, local-first AI model inventory and lifecycle management for Three-Wheeled Sloth Studio applications. **Read-only developer foundation is runnable on `dev`; this is not yet an end-user product.**
 
 ## Purpose
 
@@ -17,7 +17,7 @@ This is **not** a ComfyUI custom-node plugin, nor a fork of ComfyUI Asset Vault.
 ## Documents
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Proposed API and adapters](docs/API-CONTRACT.md)
+- [API implementation status and proposed adapters](docs/API-CONTRACT.md)
 - [Roadmap and QA gates](docs/ROADMAP.md)
 - [Upstream references and requirements](docs/REFERENCES.md)
 - [Development rules](AGENTS.md)
@@ -28,11 +28,20 @@ Develop on `dev`; keep `main` stable. No feature branches. Promotion requires ex
 
 ## License
 
-The repository currently contains an AGPL-3.0 license. License choice is under review before implementation; do not assume MIT until explicitly changed.
+The repository currently contains an AGPL-3.0 license. AGPL-3.0 is the agreed project license.
 
 ## Research notes
 - [Initial consumer code audit](docs/INITIAL-CONSUMER-AUDIT.md)
 - [AG-UI evaluation and decision](docs/AG-UI-EVALUATION.md)
 
-## Current implementation status
-A Python read-only inventory foundation with SQLite and eight passing unit tests is on `dev`. It is not yet a server, installer or complete product. See [Slice 1 foundation and QA](docs/SLICE1-FOUNDATION.md).
+## Current implementation status (2026-11-29)
+Python foundation: bounded local inventory, lazy SHA-256, exact duplicate-file candidates, persistent scan/hash job records, indexed Hugging Face sharded-model grouping, source claims, and revision observations. A loopback HTTP GET API and optional stdio MCP inspection adapter exist. CLI and Windows batch launcher are developer tools only.
+
+Automated online update checks, compatibility verification, guided setup, consumer adapters, downloads, consolidation, UI, undo, and Windows integration QA are **not** implemented. Different upstream revisions do not prove a newer version.
+
+- [Foundation and QA](docs/SLICE1-FOUNDATION.md)
+- [Model sets and MCP](docs/MODEL-SETS-AND-MCP.md)
+- [Revision evidence](docs/PROVENANCE-AND-REVISION-LEDGER.md)
+- [Current handoff](docs/HANDOFF-2026-11-29.md)
+
+Developer: `python -m tws_model_library --help`; tests: `python -m unittest discover -s tests -v`. The CLI and optional MCP adapter currently use different default SQLite paths. Set `TWS_MODEL_LIBRARY_DB` for MCP to point to the CLI catalog until unified.
