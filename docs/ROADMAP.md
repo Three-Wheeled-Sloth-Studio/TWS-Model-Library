@@ -1,6 +1,6 @@
 # Roadmap and QA gates
 
-## Slice 0: research and contracts (current)
+## Slice 0: research and contracts (initial)
 - [x] Establish public repo, main/dev branch policy.
 - [x] Document architecture, API, adapter interfaces, and safety.
 - [ ] Audit Song Harbor existing install/discovery code.
@@ -9,13 +9,13 @@
 - [ ] Inspect ComfyUI Desktop/portable and SwarmUI path conventions.
 - [ ] Decide runtime, packaging, schema, and migration strategy.
 
-## Slice 1: read-only discovery (first implementation)
+## Slice 1: read-only discovery (in progress)
 - [ ] Guided installation/root discovery; no hard-coded drive letters.
 - [ ] SQLite schema for roots, files, artifacts, variants, versions, consumers, provenance, jobs.
 - [ ] Fast filesystem and header inventory; duplicate scans, linked roots, symlink loop safety.
 - [ ] SHA-256 queue with pause/cancel/resume, IO throttle, progress, cache invalidation.
 - [ ] Exact duplicates vs probable duplicates vs related variants, with evidence.
-- [ ] Local read-only HTTP and MCP inspection surface.
+- [x] Loopback read-only HTTP GET and optional stdio MCP inspection surface (host QA pending).
 - [ ] Tests with synthetic models and disconnected drives.
 Gate: scan changes no source files; results do not label related variants as exact duplicates; Windows hardware check required.
 
@@ -63,3 +63,10 @@ See [consumer audit](INITIAL-CONSUMER-AUDIT.md) and [AG-UI evaluation](AG-UI-EVA
 - [x] On-demand SHA-256, exact duplicate reporting with physical-identity guard, and eight unit tests (Linux).
 - [ ] Persistent progress jobs, full metadata/model-set identification, local REST/MCP server, Windows junction tests and integration adapters.
 See [foundation QA](SLICE1-FOUNDATION.md). Asset Forge is a future LLM inference-weight consumer distinct from its current 3D asset manifests.
+
+## Current state (2026-11-29; supersedes earlier Slice 1 checkpoint)
+- Implemented: SQLite root/file inventory, bounded scan and header checks, lazy SHA-256 and exact duplicate-file candidates, persistent scan/hash jobs, developer CLI and Windows batch launcher, loopback HTTP GET API, indexed HF sharded-model discovery, optional read-only MCP stdio adapter, local source-claim and revision-observation ledger.
+- Verified: 24 Python unit tests on Linux; no Windows integration or MCP-host conformance QA.
+- Not implemented: guided UI/setup, physical consolidation, rollback, source metadata lookups, true version freshness/compatibility, downloads, consumer integrations, root overlap/junction handling and complete artifact/variant/consumer schema.
+- Next: unify CLI/MCP catalog defaults, implement opt-in read-only source adapter framework and first Hugging Face/GitHub Releases metadata checks, preserve evidence/freshness/offline semantics, add fixtures for failure cases. Civitai is an additional adapter, not the sole source.
+- No permission to promote dev to main. See [handoff](HANDOFF-2026-11-29.md).
